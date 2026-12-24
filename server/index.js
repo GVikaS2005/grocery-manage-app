@@ -25,11 +25,13 @@ app.use((req, res, next) => {
   next();
 });
 
-// Periodic lifecycle check: runs on the hour
-cron.schedule('0 * * * *', () => {
-  console.log('[Cron] Checking weekly leaflet offer validity dates...');
-  lifecycleEngine.checkAndAutoRotate();
-});
+// Periodic lifecycle check: runs on the hour (disabled in serverless environments)
+if (!process.env.VERCEL) {
+  cron.schedule('0 * * * *', () => {
+    console.log('[Cron] Checking weekly leaflet offer validity dates...');
+    lifecycleEngine.checkAndAutoRotate();
+  });
+}
 
 // -------------------------------------------------------------
 // 1. HEALTH & METADATA
